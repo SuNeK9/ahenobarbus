@@ -120,10 +120,49 @@ That is one run each, on one Mac. [All tests, and what is not proven](docs/tests
 
 **What it cannot do:** slowed jobs take longer, and it cannot help when your browser or another app uses all the memory. It is still early, and we cannot promise that it prevents every crash. On Intel Macs, which have no slower cores, busy jobs rest for a few seconds in between when it gets warm.
 
+## How it compares
+
+| | What it does | Where aheno differs |
+| --- | --- | --- |
+| Fewer agents, or doing nothing | Free, and often enough | aheno does it for you, across every agent on the Mac |
+| `taskpolicy -b` or `nice` | Lowers the priority of one command you name | aheno finds the heavy commands of every connected agent, and gives their speed back afterwards |
+| `cpulimit`, `cputhrottle` | Caps the CPU of one process | aheno slows or pauses whole jobs, and on a Mac also looks at memory and heat |
+| App Tamer and similar Mac apps | Throttles or pauses the apps you choose | aheno is a command-line tool for the builds and tests that agents start, with hooks and `aheno check` |
+| Queue tools such as Turnstile or heavyq | Make heavy commands take turns | aheno also slows and pauses jobs when a Mac gets warm or runs short of memory, and has an early Windows version |
+| A bigger Mac | More memory and more cores | aheno is free, and it does not make one build faster; the two go well together |
+
+## Questions
+
+**Why does my Mac freeze when I run several AI agents?**
+Each agent starts its own builds and tests and none of them knows about the others. Four agents can start four full builds in the same second, fill the memory, and make macOS swap to disk while everything waits.
+
+**Does it stop or kill my agents?**
+No. The agents keep running. Only the heavy jobs they start wait, slow down or pause, and a paused job continues by itself.
+
+**How many Claude Code or Codex sessions can I run at once?**
+Count heavy jobs, not sessions. aheno allows one build or test run per 8 GB of memory or per 4 cores, whichever is more. On Windows it is one per 8 GB, unless you change it with `--slots`.
+
+**Does it fix high memory use of Claude Code itself?**
+No. If one `claude` process alone uses many GB, restart that session and run `claude --continue`. aheno helps when the builds, tests and scripts of several agents fill the memory together.
+
+**Does it work on Windows?**
+Early and experimental. `aheno run` makes heavy commands take turns, hooks let Claude Code, Codex and Cursor wait up to 30 seconds for room, and `aheno check` looks at memory. Nothing runs in the background and nothing looks at heat yet.
+
+**Does it prevent my Mac from crashing?**
+It is too early to promise that. The numbers are from one 8 GB MacBook Air, and [docs/tests.md](docs/tests.md) lists what is not proven.
+
+**Does it make my builds faster?**
+No. When several want to run, some wait, and long ones may be slowed to keep it cool. What you get is a computer you can keep using meanwhile.
+
+**How do I remove it?**
+On a Mac, `aheno uninstall` turns everything off and undoes its settings. On Windows, run `aheno uninstall claude` for each agent you connected, then delete `%LOCALAPPDATA%\Programs\aheno`.
+
 ## More
 
-[Website](https://aheno.xyz) · [How it works](docs/details.md) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/farilyaz/ahenobarbus/issues)
+[Website](https://aheno.xyz) · [How it works](docs/details.md) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/farilyaz/ahenobarbus/issues) · [For AI assistants](https://www.aheno.xyz/agents.md)
 
 **Tried it?** `aheno log --share` prints how it went, without any names. [Tell me](https://github.com/farilyaz/ahenobarbus/issues/new?template=how-it-went.yml), also if it did not help.
+
+**If aheno helped you, a [star on GitHub](https://github.com/farilyaz/ahenobarbus) helps others find it.**
 
 <sub>Named after the "bronze beards", the family of Nero, who is said to have played music while Rome burned. This one watches the heat.</sub>
