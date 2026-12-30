@@ -86,7 +86,7 @@ handling: aheno slowed 2 jobs. They continue by themselves, so do not kill or re
 
 "You" is the agent that asks, so it knows why its build is slow and does not start it again. The exit code is 0 to go ahead and 75 to wait, and `--json` gives the same to scripts.
 
-`aheno setup` connects Claude Code, Codex and Cursor, so heavy commands can wait for room. [Cursor jobs may go uncounted after launch](docs/details.md#cursor). It gives Gemini CLI and OpenCode short instructions.
+`aheno setup` connects Claude Code (`~/.claude/settings.json`), Codex (`~/.codex/hooks.json`) and Cursor (`~/.cursor/hooks.json`), so heavy commands can wait for room. [Cursor jobs may go uncounted after launch](docs/details.md#cursor). It gives Gemini CLI and OpenCode short instructions.
 
 **Your agent can install it too.** Tell it:
 
