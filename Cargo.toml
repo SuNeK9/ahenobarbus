@@ -1,5 +1,5 @@
 [package]
-name = "ahenobarbus"
+name = "aheno"
 version = "0.4.5"
 edition = "2021"
 rust-version = "1.82"
