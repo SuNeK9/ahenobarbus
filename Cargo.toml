@@ -21,6 +21,22 @@ path = "src/main.rs"
 name = "aheno_tests"
 path = "tests/cli.rs"
 
+# `cargo binstall aheno` takes the files from the GitHub release, whose names differ per platform.
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ target }.tar.xz"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "txz"
+
+[package.metadata.binstall.overrides.aarch64-apple-darwin]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-arm64.tar.xz"
+
+[package.metadata.binstall.overrides.x86_64-apple-darwin]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-x86_64.tar.xz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-windows-x86_64.exe"
+pkg-fmt = "bin"
+
 [target.'cfg(target_os = "macos")'.dependencies]
 libc = "0.2"
 serde_json = { version = "1", features = ["preserve_order"] }
